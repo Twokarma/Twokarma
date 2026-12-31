@@ -1,0 +1,71 @@
+name: Streak Stats
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  streak:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generar streak.svg
+        uses: actions/github-script@v7
+        env:
+          USERNAME: ${{ github.repository_owner }}
+        with:
+          script: |
+            const fs = require('fs');
+            const query = `query($login: String!) {
+              user(login: $login) {
+                contributionsCollection {
+                  contributionCalendar {
+                    weeks { contributionDays { date contributionCount } }
+                  }
+                }
+              }
+            }`;
+            const { user } = await github.graphql(query, { login: process.env.USERNAME });
+            const days = user.contributionsCollection.contributionCalendar.weeks
+              .flatMap(w => w.contributionDays)
+              .sort((a, b) => a.date.localeCompare(b.date));
+
+            const total = days.reduce((s, d) => s + d.contributionCount, 0);
+
+            let longest = 0, run = 0;
+            for (const d of days) {
+              if (d.contributionCount > 0) { run++; longest = Math.max(longest, run); }
+              else run = 0;
+            }
+
+            let current = 0;
+            for (let i = days.length - 1; i >= 0; i--) {
+              if (days[i].contributionCount > 0) current++;
+              else if (i === days.length - 1) continue; // hoy puede no tener contribuciones aún
+              else break;
+            }
+
+            const block = (x, value, label) => `
+              <text x="${x}" y="80" fill="#58a6ff" font-size="32" font-weight="bold" font-family="Segoe UI,Arial" text-anchor="middle">${value}</text>
+              <text x="${x}" y="115" fill="#c9d1d9" font-size="16" font-family="Segoe UI,Arial" text-anchor="middle">${label}</text>`;
+
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195">
+              <rect width="495" height="195" rx="10" fill="#0d1117" stroke="#30363d"/>
+              ${block(83, total, 'Total contribuciones')}
+              ${block(248, longest, 'Racha más larga')}
+              ${block(413, current, 'Racha actual')}
+            </svg>`;
+
+            fs.mkdirSync('profile', { recursive: true });
+            fs.writeFileSync('profile/streak.svg', svg);
+
+      - name: Guardar cambios
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Actualizar streak.svg"
+          file_pattern: profile/streak.svg
