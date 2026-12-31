@@ -7,7 +7,6 @@ Me gusta construir apps móviles con interfaces personalizadas, algoritmos visua
 y conexiones entre frontend y backend.
 
 <img src="./profile/20260218_222653.jpg" alt="Banner" width="100%">
-</div>
 
 ## 🛠️ Tecnologías
 
