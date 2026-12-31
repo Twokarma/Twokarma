@@ -58,6 +58,13 @@ Sitio web de un resort con calendario, guía turística, precios y usuarios. Bac
 - **Stack:** Node.js, Express, HTML, CSS, JavaScript
 
 ## 📫 Contacto
+Mis contactos son los siguientes
+
+-**Correos:**
+
+oscarjpgorje@gmail.com
+
+
 
 [![GitHub](https://img.shields.io/badge/GitHub-Twokarma-181717?style=for-the-badge&logo=github)](https://github.com/Twokarma)
 [![WhatsApp](https://img.shields.io/badge/WhatsApp-67318110-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/59167318110)
