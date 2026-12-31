@@ -1,8 +1,14 @@
-# Hey I'm Oscar 👋
+<div align="center">
 
-Desarrollador en formación, enfocado en **Flutter** y en aplicaciones full stack. Me gusta construir apps móviles con interfaces personalizadas, algoritmos visuales y conexiones entre frontend y backend.
+![Header](https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,100:1e3a8a&height=220&section=header&text=Hey%20I%27m%20Oscar%20👋&fontSize=50&fontColor=ffffff&animation=fadeIn)
 
-<img src="./profile/streak.svg" alt="GitHub Streak">
+Desarrollador en formación, enfocado en **Flutter** y en aplicaciones full stack.
+Me gusta construir apps móviles con interfaces personalizadas, algoritmos visuales
+y conexiones entre frontend y backend.
+
+<img src="./profile/streak.svg" alt="GitHub Streak" width="850">
+
+</div>
 
 ## 🛠️ Tecnologías
 
