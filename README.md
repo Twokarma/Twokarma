@@ -6,6 +6,10 @@ Desarrollador en formación, enfocado en **Flutter** y en aplicaciones full stac
 Me gusta construir apps móviles con interfaces personalizadas, algoritmos visuales
 y conexiones entre frontend y backend.
 
+<img src="./profile/streak.svg" alt="GitHub Streak" width="850">
+
+</div>
+
 <img src="./profile/20260218_222653.jpg" alt="Banner" width="100%">
 
 ## 🛠️ Tecnologías
@@ -56,3 +60,4 @@ Sitio web de un resort con calendario, guía turística, precios y usuarios. Bac
 ## 📫 Contacto
 
 [![GitHub](https://img.shields.io/badge/GitHub-Twokarma-181717?style=for-the-badge&logo=github)](https://github.com/Twokarma)
+[![WhatsApp](https://img.shields.io/badge/WhatsApp-67318110-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/59167318110)
