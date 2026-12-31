@@ -1,71 +1,32 @@
-name: Streak Stats
+name: Update streak stats
 
 on:
   schedule:
-    - cron: "0 0 * * *"
-  workflow_dispatch:
-
-permissions:
-  contents: write
+    - cron: "0 3 * * *" # Run every day at 03:00
+  push:
+    paths:
+      - ".github/workflows/streak-stats.yml" # Run any time this file is modified
+  workflow_dispatch: # Run manually from the Actions tab
 
 jobs:
-  streak:
+  build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - name: Generar streak.svg
-        uses: actions/github-script@v7
-        env:
-          USERNAME: ${{ github.repository_owner }}
+      - name: Generate streak stats
+        uses: DenverCoder1/github-readme-streak-stats@v1
         with:
-          script: |
-            const fs = require('fs');
-            const query = `query($login: String!) {
-              user(login: $login) {
-                contributionsCollection {
-                  contributionCalendar {
-                    weeks { contributionDays { date contributionCount } }
-                  }
-                }
-              }
-            }`;
-            const { user } = await github.graphql(query, { login: process.env.USERNAME });
-            const days = user.contributionsCollection.contributionCalendar.weeks
-              .flatMap(w => w.contributionDays)
-              .sort((a, b) => a.date.localeCompare(b.date));
+          options: user=${{ github.repository_owner }}&theme=transparent&disable_animations=true&hide_border=true&border_radius=4.8&short_numbers=true&date_format=j%20M%5B%20Y%5D
+          path: profile/streak.svg
 
-            const total = days.reduce((s, d) => s + d.contributionCount, 0);
-
-            let longest = 0, run = 0;
-            for (const d of days) {
-              if (d.contributionCount > 0) { run++; longest = Math.max(longest, run); }
-              else run = 0;
-            }
-
-            let current = 0;
-            for (let i = days.length - 1; i >= 0; i--) {
-              if (days[i].contributionCount > 0) current++;
-              else if (i === days.length - 1) continue; // hoy puede no tener contribuciones aún
-              else break;
-            }
-
-            const block = (x, value, label) => `
-              <text x="${x}" y="80" fill="#58a6ff" font-size="32" font-weight="bold" font-family="Segoe UI,Arial" text-anchor="middle">${value}</text>
-              <text x="${x}" y="115" fill="#c9d1d9" font-size="16" font-family="Segoe UI,Arial" text-anchor="middle">${label}</text>`;
-
-            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195">
-              <rect width="495" height="195" rx="10" fill="#0d1117" stroke="#30363d"/>
-              ${block(83, total, 'Total contribuciones')}
-              ${block(248, longest, 'Racha más larga')}
-              ${block(413, current, 'Racha actual')}
-            </svg>`;
-
-            fs.mkdirSync('profile', { recursive: true });
-            fs.writeFileSync('profile/streak.svg', svg);
-
-      - name: Guardar cambios
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "Actualizar streak.svg"
-          file_pattern: profile/streak.svg
+      - name: Commit streak stats
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add profile/streak.svg
+          git commit -m "Update streak stats" || exit 0
+          git push
